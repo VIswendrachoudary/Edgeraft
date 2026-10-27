@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2e"><title>RAECF &middot; Edge Node</title>
+  <link rel="stylesheet" href="/edge.css?v=3">
+</head>
+<body>
+  <main class="shell">
+    <header><a class="back" href="/">&larr; Coordinator dashboard</a><div class="eyebrow">RAECF &middot; EDGE CLIENT</div>
+      <h1>Phone node</h1><p class="intro">Register this browser as a worker and receive safe, predefined data tasks.</p></header>
+    <section class="card">
+      <label for="name">Node display name</label>
+      <div class="row"><input id="name" maxlength="40" placeholder="Phone A"><button id="connect">Connect node</button></div>
+      <div class="statusline"><span id="status" class="badge pending">Disconnected</span><span id="node-id" class="muted"></span></div>
+      <p class="note">Keep this page open in the foreground while the phone is a worker. Android may pause background tabs; this page reconnects when you return. Screen-awake mode is requested when the browser supports it.</p>
+    </section>
+    <section class="card">
+      <h2>Reported device information</h2>
+      <div class="metrics"><div><small>Logical CPU cores</small><strong id="cores">&mdash;</strong></div><div><small>RAM reported</small><strong id="memory">Not exposed by browser</strong></div><div><small>Battery</small><strong id="battery">Unavailable</strong></div><div><small>HTTP round trip</small><strong id="rtt">&mdash;</strong></div></div>
+      <p class="note">The browser does not expose actual free RAM. The profile below is a simulated scheduler input for demos.</p>
+    </section>
+    <section class="card"><h2>Raft peer and automatic policy</h2><div class="statusline"><span id="raft-member" class="badge pending">Joining cluster...</span><span id="raft-leader" class="muted">Finding leader...</span></div><div id="raft-info" class="metrics"><div><small>Term</small><strong id="raft-term">0</strong></div><div><small>Quorum</small><strong id="raft-quorum">Waiting</strong></div><div><small>Committed index</small><strong id="raft-commit">&mdash;</strong></div></div><label class="note"><input id="auto-enabled" type="checkbox" checked> Automatically analyze anomalies and every tenth sample</label><p id="auto-decision" class="note">Waiting for sensor readings and a Raft leader.</p><p id="peer-info" class="note">Waiting for resource reports from other connected nodes.</p></section>
+    <section class="card"><h2>Demo resource profile</h2><label for="demo-ram">Available RAM (simulated): <strong id="demo-ram-value">2048 MB</strong></label><input id="demo-ram" type="range" min="256" max="8192" step="256" value="2048"><p class="note">Phone browsers hide actual free RAM. This clearly labeled demo value is advertised to the scheduler for reviewer demonstrations.</p><label class="capability-label"><input id="simulate-battery" type="checkbox"> Simulate battery percentage for demo</label><label for="demo-battery">Demo battery: <strong id="demo-battery-value">70%</strong></label><input id="demo-battery" type="range" min="0" max="100" step="5" value="70"><p class="note">When unchecked, the phone reports its browser battery reading or Unknown. When checked, the selected demo percentage is used.</p><div class="section-head"><span class="muted">Task constraints this phone accepts</span><button id="apply-profile" class="secondary">Apply profile</button></div><div class="capabilities"><label><input type="checkbox" name="capability" value="statistics" checked> Statistics</label><label><input type="checkbox" name="capability" value="filter" checked> Filter</label><label><input type="checkbox" name="capability" value="anomaly" checked> Anomaly scan</label></div><p id="profile-status" class="note">Profile saved locally; it is reported while this phone stays connected.</p></section>
+    <section class="card"><div class="section-head"><h2>Task queue</h2><span id="queue-count" class="badge pending">0 active</span></div><div id="tasks" class="task-list"><p class="muted">No tasks received yet.</p></div></section>
+    <section class="card"><h2>Last execution result</h2><pre id="result">Waiting for a task.</pre></section>
+  </main>
+  <script src="/raft.js?v=7" defer></script><script src="/edge.js?v=9" defer></script>
+</body>
+</html>
+
+
+
